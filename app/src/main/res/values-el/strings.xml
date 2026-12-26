@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Ο ασύρματος χρησιμοποιείται. Σταματήστε πρώτα τη διαδικασία σε αυτή τη σελίδα.</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="choose_cable">Επιλέξτε το καλώδιο προγραμματισμού</string>
+    <string name="keep_on">Κρατήστε τον ασύρματο αναμμένο και το καλώδιο συνδεδεμένο μέχρι να τελειώσει.</string>
+    <string name="no_files_app">Δεν άνοιξε διαχείριση αρχείων. Τα αρχεία είναι στις Λήψεις (Downloads), στον φάκελο sm00Z.</string>
+    <string name="not_here">Αυτή η σελίδα δεν υπάρχει σε αυτή την έκδοση της εφαρμογής.</string>
+    <string name="repair_text">Επαναφέρει τα πάντα από το αντίγραφο ασφαλείας εκτός από τον bootloader, άρα και τη βαθμονόμηση που μετρήθηκε στο εργοστάσιο για αυτόν τον ασύρματο. Κάντε το μόνο αν ο ασύρματος έπαψε να λαμβάνει σωστά ή λείπει η βαθμονόμησή του.</string>
+    <string name="repair_title">Αντικατάσταση της εργοστασιακής βαθμονόμησης;</string>
+    <string name="repair_yes">Αντικατάσταση</string>
+    <string name="restore_text">Ό,τι στον ασύρματο διαφέρει από το αντίγραφο ασφαλείας θα αντικατασταθεί. Ο bootloader και η εργοστασιακή βαθμονόμηση δεν αγγίζονται.</string>
+    <string name="restore_title">Επαναφορά αυτού του ασυρμάτου;</string>
+    <string name="restore_yes">Επαναφορά</string>
+    <string name="share_file">Κοινοποίηση του αρχείου</string>
+    <string name="transfer_channel">Μεταφορές ασυρμάτου</string>
+    <string name="transfer_text">Κρατήστε το καλώδιο συνδεδεμένο. Πατήστε για να δείτε την πρόοδο.</string>
+    <string name="webview_gone">Το Android έκλεισε τη σελίδα. Αν ήταν σε εξέλιξη μια μεταφορά, ξεκινήστε την ξανά.</string>
+</resources>

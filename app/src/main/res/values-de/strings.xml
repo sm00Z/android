@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Das Funkgerät wird gerade verwendet. Stoppen Sie das zuerst auf dieser Seite.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="choose_cable">Programmierkabel wählen</string>
+    <string name="keep_on">Lassen Sie das Funkgerät eingeschaltet und das Kabel eingesteckt, bis es fertig ist.</string>
+    <string name="no_files_app">Es wurde kein Dateimanager geöffnet. Die Dateien liegen in Downloads, im Ordner sm00Z.</string>
+    <string name="not_here">Diese Seite gibt es in dieser Version der App nicht.</string>
+    <string name="repair_text">Dies stellt alles aus der Sicherung außer dem Bootloader wieder her, also auch die Kalibrierung, die im Werk für dieses Funkgerät gemessen wurde. Tun Sie dies nur, wenn das Funkgerät nicht mehr richtig empfängt oder seine Kalibrierung fehlt.</string>
+    <string name="repair_title">Werkskalibrierung ersetzen?</string>
+    <string name="repair_yes">Ersetzen</string>
+    <string name="restore_text">Alles auf dem Funkgerät, was von der Sicherung abweicht, wird ersetzt. Der Bootloader und die Werkskalibrierung bleiben unberührt.</string>
+    <string name="restore_title">Dieses Funkgerät wiederherstellen?</string>
+    <string name="restore_yes">Wiederherstellen</string>
+    <string name="share_file">Datei teilen</string>
+    <string name="transfer_channel">Funkgeräte-Übertragungen</string>
+    <string name="transfer_text">Lassen Sie das Kabel eingesteckt. Tippen Sie, um den Fortschritt zu sehen.</string>
+    <string name="webview_gone">Android hat die Seite geschlossen. Falls eine Übertragung lief, starten Sie sie erneut.</string>
+</resources>

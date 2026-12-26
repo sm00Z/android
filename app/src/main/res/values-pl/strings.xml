@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Radio jest w użyciu. Najpierw zatrzymaj to na tej stronie.</string>
+    <string name="cancel">Anuluj</string>
+    <string name="choose_cable">Wybierz kabel do programowania</string>
+    <string name="keep_on">Nie wyłączaj radia i nie odłączaj kabla, dopóki to się nie skończy.</string>
+    <string name="no_files_app">Nie otworzył się żaden menedżer plików. Pliki są w Downloads, w folderze sm00Z.</string>
+    <string name="not_here">Tej strony nie ma w tej wersji aplikacji.</string>
+    <string name="repair_text">Przywraca to wszystko, co jest w kopii, oprócz bootloadera, a więc także kalibrację zmierzoną dla tego radia w fabryce. Zrób to tylko wtedy, gdy radio przestało prawidłowo odbierać lub brakuje jego kalibracji.</string>
+    <string name="repair_title">Zastąpić kalibrację fabryczną?</string>
+    <string name="repair_yes">Zastąp</string>
+    <string name="restore_text">Wszystko w radiu, co różni się od kopii zapasowej, zostanie zastąpione. Bootloader i kalibracja fabryczna pozostaną nietknięte.</string>
+    <string name="restore_title">Przywrócić to radio?</string>
+    <string name="restore_yes">Przywróć</string>
+    <string name="share_file">Udostępnij plik</string>
+    <string name="transfer_channel">Transmisje danych z radiem</string>
+    <string name="transfer_text">Nie odłączaj kabla. Dotknij, aby zobaczyć postęp.</string>
+    <string name="webview_gone">Android zamknął stronę. Jeśli trwała transmisja, uruchom ją ponownie.</string>
+</resources>

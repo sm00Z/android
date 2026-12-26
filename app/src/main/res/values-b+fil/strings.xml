@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Ginagamit ang radyo. Ihinto muna ito sa page na ito.</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="choose_cable">Piliin ang programming cable</string>
+    <string name="keep_on">Panatilihing naka-on ang radyo at nakasaksak ang cable hanggang matapos ito.</string>
+    <string name="no_files_app">Walang nabuksang file manager. Nasa Downloads ang mga file, sa sm00Z folder.</string>
+    <string name="not_here">Wala ang page na iyon sa bersyong ito ng app.</string>
+    <string name="repair_text">Ibinabalik nito ang lahat ng nasa backup maliban sa bootloader, kaya pati ang calibration na sinukat para sa radyong ito sa pabrika. Gawin lang ito kung hindi na tama ang pagtanggap ng radyo o nawawala ang calibration nito.</string>
+    <string name="repair_title">Palitan ang factory calibration?</string>
+    <string name="repair_yes">Palitan ito</string>
+    <string name="restore_text">Papalitan ang lahat ng nasa radyo na iba sa backup. Hindi gagalawin ang bootloader at ang factory calibration.</string>
+    <string name="restore_title">I-restore ang radyong ito?</string>
+    <string name="restore_yes">I-restore</string>
+    <string name="share_file">Ibahagi ang file</string>
+    <string name="transfer_channel">Mga radio transfer</string>
+    <string name="transfer_text">Panatilihing nakasaksak ang cable. I-tap para makita ang progreso.</string>
+    <string name="webview_gone">Isinara ng Android ang page. Kung may tumatakbong transfer, simulan ito ulit.</string>
+</resources>

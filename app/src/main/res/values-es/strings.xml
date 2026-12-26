@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">La radio se está usando. Detenga primero la operación en esta página.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="choose_cable">Elija el cable de programación</string>
+    <string name="keep_on">Mantenga la radio encendida y el cable conectado hasta que termine.</string>
+    <string name="no_files_app">No se abrió ningún gestor de archivos. Los archivos están en Descargas, en la carpeta sm00Z.</string>
+    <string name="not_here">Esa página no está en esta versión de la aplicación.</string>
+    <string name="repair_text">Esto restaura todo lo que contiene la copia de seguridad excepto el bootloader, es decir, también la calibración que se midió para esta radio en la fábrica. Hágalo solo si la radio dejó de recibir bien o si falta su calibración.</string>
+    <string name="repair_title">¿Reemplazar la calibración de fábrica?</string>
+    <string name="repair_yes">Reemplazarla</string>
+    <string name="restore_text">Se reemplazará todo lo que en la radio sea distinto de la copia de seguridad. El bootloader y la calibración de fábrica no se tocan.</string>
+    <string name="restore_title">¿Restaurar esta radio?</string>
+    <string name="restore_yes">Restaurar</string>
+    <string name="share_file">Compartir el archivo</string>
+    <string name="transfer_channel">Transferencias con la radio</string>
+    <string name="transfer_text">Mantenga el cable conectado. Toque para ver el progreso.</string>
+    <string name="webview_gone">Android cerró la página. Si había una transferencia en curso, empiécela de nuevo.</string>
+</resources>

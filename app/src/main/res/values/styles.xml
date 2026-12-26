@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Light: the colors of the pages' own frame (sm00z/cps, static/css/tokens.css: chrome, accent) -->
+<resources>
+    <color name="chrome">#FFFFFF</color>
+    <color name="accent">#1769AA</color>
+    <color name="chrome_light">#FFFFFF</color>
+    <color name="chrome_dark">#162735</color>
+    <color name="launcher">#CFE7F8</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/chrome</item>
+        <item name="android:statusBarColor">@color/chrome</item>
+        <item name="android:navigationBarColor">@color/chrome</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

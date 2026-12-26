@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Идёт работа с рацией. Сначала остановите её на этой странице.</string>
+    <string name="cancel">Отмена</string>
+    <string name="choose_cable">Выберите кабель программирования</string>
+    <string name="keep_on">Не выключайте рацию и не отсоединяйте кабель, пока всё не закончится.</string>
+    <string name="no_files_app">Файловый менеджер не открылся. Файлы лежат в загрузках (Downloads), в папке sm00Z.</string>
+    <string name="not_here">Этой страницы нет в данной версии приложения.</string>
+    <string name="repair_text">Восстанавливается всё, что есть в резервной копии, кроме загрузчика, то есть и калибровка, измеренная для этой рации на заводе. Делайте это, только если рация перестала нормально принимать или её калибровка отсутствует.</string>
+    <string name="repair_title">Заменить заводскую калибровку?</string>
+    <string name="repair_yes">Заменить</string>
+    <string name="restore_text">Всё, что на рации отличается от резервной копии, будет заменено. Загрузчик и заводская калибровка не затрагиваются.</string>
+    <string name="restore_title">Восстановить эту рацию?</string>
+    <string name="restore_yes">Восстановить</string>
+    <string name="share_file">Поделиться файлом</string>
+    <string name="transfer_channel">Обмен с рацией</string>
+    <string name="transfer_text">Не отсоединяйте кабель. Нажмите, чтобы увидеть ход работы.</string>
+    <string name="webview_gone">Android закрыл страницу. Если шёл обмен с рацией, запустите его снова.</string>
+</resources>

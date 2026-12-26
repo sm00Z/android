@@ -1,0 +1,31 @@
+sm00Z for Android
+
+Copyright (c) 2026 The sm00Z Authors, and the authors below for their work.
+The app as a whole is under the GNU General Public License, version 3 or later (LICENSE), because parts of it are.
+The other license texts are in LICENSES/ and, for the firmware, in the app's site/firmware/LICENSES. There is no warranty.
+
+The app's own code in this repository (MIT License, LICENSES/MIT.txt)
+  Started from the Android app of DM32 Web CPS & Flasher by donttellmeimcute (lyra XE1POC), android/ in
+  https://github.com/donttellmeimcute/dm32-web-cps-flasher (MIT License). MainActivity.kt, SerialBridge.kt and the build
+  files follow it. Changes for sm00Z, 2026, by The sm00Z Authors: a lock on what may be written to the radio (RadioGuard.kt),
+  files saved and read back (AppBridge.kt), transfers in the background (TransferService.kt), Back held during a
+  transfer, the app's own start page, updates from sm00Z's website (UpdateFile.kt, Updates.kt), no network for the pages, no Bluetooth, English texts.
+
+The pages it shows (copied from the sm00z/cps repository when it's built)
+  MIT License, some files GPL-3.0-or-later (each says so): RadioFoundry, lyra XE1POC, N2UGS, RadioWorks by W2WFP, WaveX,
+  The sm00Z Authors. Their LICENSE and NOTICE are in that repository. An APK holds both kinds, so as a whole it is under
+  GPL-3.0-or-later; its source is these two repositories.
+  Fonts: Figtree, Geist, Roboto (SIL Open Font License 1.1).
+
+The firmware in it: sm00Z only (GPL-3.0-or-later; sm00z/cps data/releases.json names its version and SHA-256, and the
+license texts are in the app, site/firmware/LICENSES). Its source is the repository sm00z/firmware.
+
+The programming cable's driver
+  usb-serial-for-android by mik3y, https://github.com/mik3y/usb-serial-for-android (MIT License,
+  LICENSES/MIT-usb-serial-for-android.txt)
+
+AndroidX (The Android Open Source Project) and the Kotlin standard library (JetBrains): Apache License 2.0
+  (LICENSES/Apache-2.0.txt)
+
+Not included: the AMBE voice codec, Baofeng's firmware, any key. Not affiliated with or endorsed by Baofeng, DVSI, RadioReference,
+Google, GitHub or any project named here, and those projects don't support this app.

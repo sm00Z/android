@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="app_name" translatable="false">sm00Z CPS - Scanner Version</string>
+    <string name="icon_name" translatable="false">sm00Z Scanner</string>
+    <string name="busy_back">The radio is being used. Stop it on this page first.</string>
+    <string name="cancel">Cancel</string>
+    <string name="choose_cable">Choose the programming cable</string>
+    <string name="keep_on">Keep the radio on and the cable plugged in until it\'s done.</string>
+    <string name="no_files_app">No file manager opened. The files are in Downloads, in the sm00Z folder.</string>
+    <string name="not_here">That page isn\'t in this version of the app.</string>
+    <string name="repair_text">This restores everything in the backup except the bootloader, so the calibration that was measured for this radio at the factory too. Only do this if the radio stopped receiving properly or its calibration is missing.</string>
+    <string name="repair_title">Replace the factory calibration?</string>
+    <string name="repair_yes">Replace it</string>
+    <string name="restore_text">Everything on the radio that\'s different from the backup will be replaced. The bootloader and the factory calibration are left alone.</string>
+    <string name="restore_title">Restore this radio?</string>
+    <string name="restore_yes">Restore</string>
+    <string name="share_file">Share the file</string>
+    <string name="transfer_channel">Radio transfers</string>
+    <string name="transfer_text">Keep the cable plugged in. Tap to see the progress.</string>
+    <string name="webview_gone">Android closed the page. If a transfer was running, start it again.</string>
+</resources>

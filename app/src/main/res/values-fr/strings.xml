@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">La radio est en cours d\'utilisation. Arrêtez d\'abord l\'opération sur cette page.</string>
+    <string name="cancel">Annuler</string>
+    <string name="choose_cable">Choisissez le câble de programmation</string>
+    <string name="keep_on">Laissez la radio allumée et le câble branché jusqu\'à la fin.</string>
+    <string name="no_files_app">Aucun gestionnaire de fichiers ne s\'est ouvert. Les fichiers sont dans les téléchargements, dans le dossier sm00Z.</string>
+    <string name="not_here">Cette page n\'est pas dans cette version de l\'application.</string>
+    <string name="repair_text">Ceci restaure tout ce que contient la sauvegarde sauf le bootloader, donc aussi l\'étalonnage mesuré en usine pour cette radio. Ne le faites que si la radio ne reçoit plus correctement ou si son étalonnage manque.</string>
+    <string name="repair_title">Remplacer l\'étalonnage d\'usine ?</string>
+    <string name="repair_yes">Le remplacer</string>
+    <string name="restore_text">Tout ce qui, sur la radio, est différent de la sauvegarde sera remplacé. Le bootloader et l\'étalonnage d\'usine ne sont pas touchés.</string>
+    <string name="restore_title">Restaurer cette radio ?</string>
+    <string name="restore_yes">Restaurer</string>
+    <string name="share_file">Partager le fichier</string>
+    <string name="transfer_channel">Transferts avec la radio</string>
+    <string name="transfer_text">Laissez le câble branché. Touchez pour voir la progression.</string>
+    <string name="webview_gone">Android a fermé la page. Si un transfert était en cours, relancez-le.</string>
+</resources>

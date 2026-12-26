@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Radio je u upotrebi. Prvo to zaustavite na ovoj stranici.</string>
+    <string name="cancel">Otkaži</string>
+    <string name="choose_cable">Izaberite kabl za programiranje</string>
+    <string name="keep_on">Neka radio ostane uključen, a kabl priključen dok se ovo ne završi.</string>
+    <string name="no_files_app">Nije se otvorio nijedan upravljač datotekama. Datoteke su u preuzimanjima (Downloads), u fascikli sm00Z.</string>
+    <string name="not_here">Te stranice nema u ovoj verziji aplikacije.</string>
+    <string name="repair_text">Ovo vraća sve iz rezervne kopije osim bootloadera, dakle i kalibraciju koja je za ovaj radio izmerena u fabrici. Uradite ovo samo ako je radio prestao ispravno da prima ili ako mu nedostaje kalibracija.</string>
+    <string name="repair_title">Zameniti fabričku kalibraciju?</string>
+    <string name="repair_yes">Zameni</string>
+    <string name="restore_text">Sve na radiju što se razlikuje od rezervne kopije biće zamenjeno. Bootloader i fabrička kalibracija se ne diraju.</string>
+    <string name="restore_title">Vratiti ovaj radio iz rezervne kopije?</string>
+    <string name="restore_yes">Vrati</string>
+    <string name="share_file">Podeli datoteku</string>
+    <string name="transfer_channel">Prenosi sa radijom</string>
+    <string name="transfer_text">Ostavite kabl priključen. Dodirnite da vidite napredak.</string>
+    <string name="webview_gone">Android je zatvorio stranicu. Ako je prenos bio u toku, pokrenite ga ponovo.</string>
+</resources>

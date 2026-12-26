@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Made by tools/strings.py from sm00z/cps's sm00z/texts/: change those -->
+<resources>
+    <string name="busy_back">Radio sedang digunakan. Hentikannya pada halaman ini dahulu.</string>
+    <string name="cancel">Batal</string>
+    <string name="choose_cable">Pilih kabel pengaturcaraan</string>
+    <string name="keep_on">Pastikan radio kekal hidup dan kabel kekal terpasang sehingga selesai.</string>
+    <string name="no_files_app">Tiada pengurus fail yang dibuka. Fail ada dalam Muat Turun (Downloads), dalam folder sm00Z.</string>
+    <string name="not_here">Halaman itu tiada dalam versi aplikasi ini.</string>
+    <string name="repair_text">Ini memulihkan semuanya dalam sandaran kecuali pemuat but, jadi termasuk juga kalibrasi yang diukur untuk radio ini di kilang. Lakukan ini hanya jika radio tidak lagi menerima dengan betul atau kalibrasinya tiada.</string>
+    <string name="repair_title">Gantikan kalibrasi kilang?</string>
+    <string name="repair_yes">Gantikan</string>
+    <string name="restore_text">Semua yang ada pada radio yang berbeza daripada sandaran akan digantikan. Pemuat but dan kalibrasi kilang tidak disentuh.</string>
+    <string name="restore_title">Pulihkan radio ini?</string>
+    <string name="restore_yes">Pulihkan</string>
+    <string name="share_file">Kongsi fail</string>
+    <string name="transfer_channel">Pemindahan radio</string>
+    <string name="transfer_text">Pastikan kabel kekal terpasang. Ketik untuk melihat kemajuan.</string>
+    <string name="webview_gone">Android menutup halaman. Jika pemindahan sedang berjalan, mulakannya semula.</string>
+</resources>
