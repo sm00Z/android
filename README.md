@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 <!-- Copyright (c) 2026 The sm00Z Authors -->
-# sm00Z for Android
+# sm00Z Scanner for Android
 
 How to use it: chapter 21 of the sm00Z Manual (`docs/sm00z/manual/` in sm00z/firmware).
 
