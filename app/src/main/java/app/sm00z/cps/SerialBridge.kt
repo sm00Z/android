@@ -21,6 +21,8 @@ import android.util.Base64
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import com.hoho.android.usbserial.driver.FtdiSerialDriver
+import com.hoho.android.usbserial.driver.UsbSerialDriver
 import com.hoho.android.usbserial.driver.UsbSerialPort
 import com.hoho.android.usbserial.driver.UsbSerialProber
 import com.hoho.android.usbserial.util.SerialInputOutputManager
@@ -29,6 +31,7 @@ import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
+private const val RT_SYSTEMS = 0x2100
 private const val NOT_CHOSEN = "NotFoundError|No port selected by the user."
 
 class SerialBridge(private val activity: MainActivity, private val web: WebView) {
@@ -82,7 +85,10 @@ class SerialBridge(private val activity: MainActivity, private val web: WebView)
         js("window.__androidSerial?.$kind($device,${JSONObject.quote(payload)})")
     private fun plugged() = js("dispatchEvent(new Event('cable'))")
 
-    private fun drivers() = UsbSerialProber.getDefaultProber().findAllDrivers(usb)
+    // RT Systems cables hold an FTDI chip under RT Systems' own vendor id, which the library doesn't list
+    private fun drivers(): List<UsbSerialDriver> = usb.deviceList.values.mapNotNull {
+        UsbSerialProber.getDefaultProber().probeDevice(it) ?: if (it.vendorId == RT_SYSTEMS) FtdiSerialDriver(it) else null
+    }
     private fun info(d: UsbDevice) = JSONObject().put("id", d.deviceId).put("vid", d.vendorId).put("pid", d.productId)
         .put("name", name(d))
     private fun name(d: UsbDevice) = d.productName ?: "USB cable"
