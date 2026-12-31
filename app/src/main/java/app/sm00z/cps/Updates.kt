@@ -32,6 +32,18 @@ import java.util.concurrent.Executors
 private const val DAY = 24 * 3600 * 1000L
 private const val BIGGEST = 300_000_000L
 
+// One request to a website, not sent on to another address by itself
+internal fun send(url: String): Reply {
+    val c = URL(url).openConnection() as HttpURLConnection
+    c.instanceFollowRedirects = false
+    c.useCaches = false
+    c.connectTimeout = 15000
+    c.readTimeout = 30000
+    c.setRequestProperty("User-Agent", "sm00Z")
+    val status = c.responseCode
+    return Reply(status, c.getHeaderField("Location"), (if (status < 400) c.inputStream else c.errorStream) ?: ByteArray(0).inputStream())
+}
+
 class Updates(private val activity: MainActivity, private val changed: () -> Unit) {
     private val io = Executors.newSingleThreadExecutor()
     private val site = UpdateFile(BuildConfig.UPDATES) { send(it) }
@@ -213,17 +225,6 @@ class Updates(private val activity: MainActivity, private val changed: () -> Uni
         else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_INTENT)
 
     // ---- the network: UpdateFile.kt allows every address, nothing followed by itself
-
-    private fun send(url: String): Reply {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.instanceFollowRedirects = false
-        c.useCaches = false
-        c.connectTimeout = 15000
-        c.readTimeout = 30000
-        c.setRequestProperty("User-Agent", "sm00Z")
-        val status = c.responseCode
-        return Reply(status, c.getHeaderField("Location"), (if (status < 400) c.inputStream else c.errorStream) ?: ByteArray(0).inputStream())
-    }
 
     // Up to 0.6.4 the app signed in to GitHub: what it kept of that goes
     private fun dropSignIn() {

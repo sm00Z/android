@@ -13,22 +13,24 @@ later): the radio checks all of it before it switches over. Of the firmware it l
 0x00C000-0x0FFFFF of the program memory. Below that is the bootloader, which brings a radio back after any failed write.
 The data memory (codeplug, calibration) can't be written this way. The voice codec's sectors are the last ones in
 that range: an update keeps them, a first install on a radio with its original firmware writes them. For recordings it lets through
-locking, unlocking and deleting one call and clearing the call log, each in its exact form.
+locking, unlocking and deleting one call and clearing the call log, and for SSTV pictures deleting one, each in its exact form.
 
 **A restore** opens the data memory, and only after someone confirms it in Android's own dialog, which a page can't answer
 (`RestoreLock.kt`). The lock closes again when the restore ends, the radio restarts or the cable goes. It finds the factory
 calibration itself, from the radio's answers, and refuses to write it; where it can't tell, it refuses the whole area the
 calibration can be in. Only the calibration's repair, confirmed in a dialog of its own, may write it.
 
-**The internet** is used for one thing: looking for the app's own updates on sm00Z's website, if the user allows it
-(`Updates.kt`). The pages can't reach any network. The firmware is packed in the app.
+**The internet** is used for two things: looking for the app's own updates on sm00Z's website, if the user allows it
+(`Updates.kt`), and orbit data for the Satellites page from celestrak.org, only when its button is tapped (`OrbitFile.kt`: one fixed
+address). The pages can't reach any network. The firmware is packed in the app.
 
 | Works | Not yet |
 |---|---|
 | Full backup of the radio, checking a backup against it, restoring it; repairing the factory calibration | Callers' names (DMR ID, MDC-1200 units) and the map to the radio |
 | Reading and writing the codeplug; opening, editing and saving codeplug files | A codeplug written the older way (firmware before v2.0) |
 | Updating or installing the firmware | The radio's keys-held update mode (the computer's flasher has it) |
-| Recordings: listening, saving, sharing, locking, deleting; the call log | |
+| Recordings: listening, saving, sharing, locking, deleting; the call log | Putting back only Baofeng's firmware (the flasher's **Restore**) |
+| Satellites with their orbit data; SSTV pictures: seeing, saving, deleting (a firmware that has them) | Building a firmware of your own. The app can install the file |
 | Updates of the app | |
 | Practice with a simulated radio | |
 
@@ -43,6 +45,7 @@ which. The app gives them what a phone's browser can't:
 | `SerialBridge.kt` | The programming cable as the page's serial port |
 | `RadioGuard.kt`, `RestoreLock.kt` | The lock on what may be written |
 | `Updates.kt`, `UpdateFile.kt` | Finding, downloading and installing the app's updates |
+| `OrbitFile.kt` | The satellites' orbit data from celestrak.org |
 | `AppBridge.kt` | Saves files to Downloads/sm00Z, reads them back and compares; remembers which radios were backed up |
 | `Language.kt` | The app's language: the phone's, or the one chosen under More |
 | `TransferService.kt` | The notification that keeps a transfer running with the screen off |
@@ -80,7 +83,7 @@ SHA-256, name and signature and hands it to Android. There is no sign-in.
 
 | Test | What it checks |
 |---|---|
-| `./gradlew testDebugUnitTest` | The lock: every reading request passes, a codeplug for the store, the firmware's own sectors and a recorded call's lock and delete pass, everything else that changed a simulated radio is refused. Whole restores with and without the confirmation, and the calibration's protection. Finding updates, against made-up answers |
+| `./gradlew testDebugUnitTest` | The lock: every reading request passes, a codeplug for the store, the firmware's own sectors, a recorded call's lock and delete and a picture's delete pass, everything else that changed a simulated radio is refused. Whole restores with and without the confirmation, and the calibration's protection. Finding updates and orbit data, against made-up answers |
 | `node sm00z/qa/phone.mjs` (in sm00z/cps) | The pages at a phone's and a tablet's size, with a simulated phone and radio |
 | `node sm00z/qa/phonepages.mjs` (in sm00z/cps) | The codeplug editor's pages in the app: every section fits, and what is edited ends up in the codeplug |
 | `node sm00z/qa/phoneflash.mjs` (in sm00z/cps) | Updates and installs on a simulated radio, also stopped by its power, the cable or the app, and finished again |

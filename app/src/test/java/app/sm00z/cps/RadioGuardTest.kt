@@ -46,6 +46,19 @@ class RadioGuardTest {
         for (op in 3..9) if (op != 8) assertNotNull("$op with a PIN", RadioGuard.refused(link(0x1C, 10, 1, 2, 3, 4, 5, 6, op, 2)))
     }
 
+    @Test fun picturesAreListedReadAndDeleted() {
+        val all = requests("pictures.txt")
+        assertEquals(setOf(40, 41, 42), all.map { it[6].toInt() }.toSet())
+        for (r in all) assertNull(r.joinToString("") { "%02x".format(it) }.take(80), RadioGuard.refused(r))
+        // each only in its own length: the number, and the row, an even one of at most 256
+        for ((op, size) in listOf(40 to 0, 41 to 6, 42 to 4)) for (n in 0..60) assertEquals("$op with $n bytes", n == size, RadioGuard.refused(link(0x1C, op, *IntArray(n))) == null)
+        for (row in 0..0xFFFF) assertEquals("row $row", row < 256 && row % 2 == 0, RadioGuard.refused(link(0x1C, 41, 7, 0, 0, 0, row and 255, row shr 8)) == null)
+        assertNull(RadioGuard.refused(link(0x1C, 42, 255, 255, 255, 255)))
+        assertNotNull("with a PIN", RadioGuard.refused(link(0x1C, 10, 1, 2, 3, 4, 5, 6, 42, 1, 0, 0, 0)))
+        assertNotNull("a write behind one", RadioGuard.refused(link(0x1C, 42, 1, 0, 0, 0) + link(0x1C, 3, 1)))
+        for (op in listOf(38, 39, 43, 44, 45)) for (n in 0..40) assertNotNull("$op", RadioGuard.refused(link(0x1C, op, *IntArray(n))))
+    }
+
     @Test fun recordedCallsAreLockedAndDeleted() {
         val all = requests("calls.txt")
         assertEquals(setOf(0, 1, 2, 3), all.map { it[7].toInt() }.toSet())

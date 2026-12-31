@@ -24,6 +24,8 @@ import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 
 private const val FOLDER = "sm00Z"
 
@@ -77,6 +79,19 @@ class AppBridge(private val activity: MainActivity, private val serial: SerialBr
 
     @JavascriptInterface
     fun endRestore() { serial.allowRestore(null) }
+
+    // The satellites' orbit data (OrbitFile.kt): the answer goes to window.__orbitsAnswer(status, text). One at a time
+    private val asking = AtomicBoolean()
+
+    @JavascriptInterface
+    fun orbits(what: String) {
+        if (!asking.compareAndSet(false, true)) return activity.orbitsAnswer(429, "")
+        thread(name = "orbits") {
+            val a = runCatching { OrbitFile { send(it) }.get(what) }.getOrDefault(OrbitFile.Answer(0, ""))
+            asking.set(false)
+            activity.orbitsAnswer(a.status, a.text)
+        }
+    }
 
     @JavascriptInterface
     fun toast(text: String) = activity.runOnUiThread { Toast.makeText(activity, text, Toast.LENGTH_LONG).show() }

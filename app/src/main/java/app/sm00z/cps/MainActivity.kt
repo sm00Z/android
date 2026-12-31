@@ -32,6 +32,7 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import androidx.webkit.WebViewAssetLoader
+import org.json.JSONObject
 import java.io.IOException
 
 private const val HOST = "appassets.androidplatform.net"
@@ -61,6 +62,7 @@ class MainActivity : Activity() {
 
     private fun js(code: String) = runOnUiThread { web.evaluateJavascript(code, null) }
     fun restoreAnswer(yes: Boolean) = js("window.__restoreAnswer?.($yes)")
+    fun orbitsAnswer(status: Int, text: String) = js("window.__orbitsAnswer?.($status, ${JSONObject.quote(text)})")
 
     // Light or dark: what the phone is set to, and the bars around the page in the page's own (its theme.js)
     fun night() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES

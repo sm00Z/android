@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The lock on what this version of the app may do to the radio. Every byte for the cable passes through refused()
 // (SerialBridge.kt), below the pages, so a mistake in a page can't get past it. It knows the requests that only read the
-// radio, those that write a codeplug into the store's copy the radio isn't using, those that lock or delete a recorded call, and those that write a sector of the
+// radio, those that write a codeplug into the store's copy the radio isn't using, those that lock or delete a recorded call or delete a picture, and those that write a sector of the
 // firmware's own part of the program memory. The data memory's sectors pass only during a restore that was confirmed in
 // Android's own dialog (RestoreLock.kt). It refuses everything else, also what it doesn't know: the bootloader, the older
 // ways to write a codeplug, the ID database:
@@ -10,7 +10,7 @@
 //   the running firmware (sm00z/cps link.js, fastlink.js, calls.js; sm00z/firmware docs/spec/debuglink.md, cps-fast.md)
 //     A5 5A cmd seq len(2) payload crc(2)     debug link: reading commands, the loader into RAM for an update (3.18), and a
 //                                             codeplug for the store (cps-fast.md 13).
-//                                             the recorded calls (calls.js).
+//                                             the recorded calls (calls.js) and the SSTV pictures (sstvpics.js).
 //                                             The radio checks all of it before it uses it, and keeps the old one if not
 //     52 area addr(4) len(2)                  codeplug read
 //     43 05                                   end of a codeplug session
@@ -84,12 +84,13 @@ object RadioGuard {
     }
 
     // CPS_FAST: 0 INFO, 1 SUMS, 2 READ, 8 STATUS, 10 one of the first three with the read PIN (6 digits) in front;
-    // 32-36 the recorded calls: info, list, read, log, sound
+    // 32-36 the recorded calls: info, list, read, log, sound; 40-42 the SSTV pictures: list, read, delete
     private fun fast(p: ByteArray, pin: Boolean): String? {
         if (p.isEmpty()) return "an empty codeplug command"
         return when (val op = u8(p, 0)) {
             0, 1, 2 -> null
             37 -> if (pin) recording(p) else "a codeplug command with a PIN"
+            in 40..42 -> if (pin) picture(op, p) else "a codeplug command with a PIN"
             8, in 32..36 -> if (pin) null else "a codeplug command with a PIN"
             in 3..7, 9 -> if (pin) store(op, p) else "a codeplug command with a PIN"
             10 -> if (pin && p.size > 7) fast(p.copyOfRange(7, p.size), false) else "a codeplug command with a PIN"
@@ -101,6 +102,17 @@ object RadioGuard {
     // call it means (20 bytes, as the radio listed it), or 3, the log cleared. The radio finds the place itself
     private fun recording(p: ByteArray): String? =
         if ((p.size == 22 && u8(p, 1) in 0..2) || (p.size == 2 && u8(p, 1) == 3)) null else "a malformed change to the recordings"
+
+    // The SSTV pictures, which the radio keeps in an area of their own: the list, two rows of one (its number, an even row), one
+    // deleted (its number). The radio finds the place itself
+    private fun picture(op: Int, p: ByteArray): String? {
+        val good = when (op) {
+            40 -> p.size == 1
+            41 -> p.size == 7 && u8(p, 5) % 2 == 0 && u8(p, 6) == 0
+            else -> p.size == 5
+        }
+        return if (good) null else "a malformed picture command"
+    }
 
     private const val STORE = 0x40000000L	// the store's sectors as blocks, 4 KB each, up to 512 a copy
     private const val STORE_END = STORE + 512 * 4096

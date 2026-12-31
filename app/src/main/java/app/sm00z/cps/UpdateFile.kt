@@ -69,7 +69,7 @@ class UpdateFile(private val address: String, private val http: Http) {
 }
 
 // InputStream.readNBytes needs Android 13
-private fun InputStream.readNBytesUpTo(most: Int): ByteArray {
+internal fun InputStream.readNBytesUpTo(most: Int): ByteArray {
     val out = java.io.ByteArrayOutputStream()
     val buf = ByteArray(8192)
     while (out.size() < most) {

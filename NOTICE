@@ -9,7 +9,8 @@ The app's own code in this repository (MIT License, LICENSES/MIT.txt)
   https://github.com/donttellmeimcute/dm32-web-cps-flasher (MIT License). MainActivity.kt, SerialBridge.kt and the build
   files follow it. Changes for sm00Z, 2026, by The sm00Z Authors: a lock on what may be written to the radio (RadioGuard.kt),
   files saved and read back (AppBridge.kt), transfers in the background (TransferService.kt), Back held during a
-  transfer, the app's own start page, updates from sm00Z's website (UpdateFile.kt, Updates.kt), no network for the pages, no Bluetooth, English texts.
+  transfer, the app's own start page, updates from sm00Z's website (UpdateFile.kt, Updates.kt), orbit data from
+  celestrak.org (OrbitFile.kt), no network for the pages, no Bluetooth, English texts.
 
 The pages it shows (copied from the sm00z/cps repository when it's built)
   MIT License, some files GPL-3.0-or-later (each says so): RadioFoundry, lyra XE1POC, N2UGS, RadioWorks by W2WFP, WaveX,
